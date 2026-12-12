@@ -6,7 +6,7 @@ Next.js 14 (App Router) · TypeScript strict · Tailwind CSS · Framer Motion
 
 ## Основные соглашения
 
-- **Данные — в `/content/`**: никогда не хардкодить строки в компонентах. Работа и проекты → `content/workblocks.ts`, Навыки → `content/skills.ts`
+- **Данные — в `/content/`**: никогда не хардкодить строки в компонентах. Работа и проекты → `content/workblocks.ts`, Навыки → `content/skills.ts`, ссылки профиля Telegram → `content/telegram.ts`
 - **Весь UI-текст — через i18n**: добавлять ключи в оба объекта `en` и `ru` в `lib/i18n.ts`, затем использовать `t('key')` через хук `useLanguage()`
 - **Клиентские компоненты**: любой компонент с хуками или Framer Motion требует `'use client'` в начале файла
 - **Анимации**: использовать Framer Motion `whileInView` с `viewport={{ once: true }}` для анимаций при скролле
