@@ -1,6 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { telegramLinks } from '@/content/telegram';
+import { useLanguage } from '@/lib/LanguageContext';
 
 /**
  * Список контактных ссылок.
@@ -16,8 +18,7 @@ const contactLinks = [
   },
   {
     label: 'Telegram',
-    value: '@bargystvelp',
-    href: 'https://t.me/bargystvelp',
+    ...telegramLinks,
     icon: <TelegramIcon />,
   },
   {
@@ -43,42 +44,62 @@ const contactLinks = [
   },
 ];
 
-/**
- * Секция контактов. Ссылка Telegram не требует новой вкладки:
- * встроенные мобильные браузеры могут блокировать такие переходы.
- */
+/** Смещение и длительность появления, интервал между иконками и подъём при наведении. */
+const contactMotion = {
+  initialY: 16,
+  duration: 0.4,
+  stagger: 0.08,
+  hoverY: -4,
+  hoverDuration: 0.15,
+} as const;
+
+/** Секция контактов с прямым переходом в приложение Telegram на сенсорных устройствах. */
 export default function Contact() {
+  const { t } = useLanguage();
   return (
     <section id="contact" className="pt-24 pb-12 px-4">
       <div className="max-w-5xl mx-auto">
-        {/* Горизонтальный ряд иконок контактов */}
         <div className="flex flex-wrap justify-center gap-8 sm:gap-12">
-          {contactLinks.map((link, i) => (
-            // Иконка появляется снизу с задержкой i * 0.08с
-            <motion.a
-              key={link.label}
-              href={link.href}
-              target={link.target}
-              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              whileHover={{ y: -4, transition: { duration: 0.15 } }}
-              className="flex flex-col items-center gap-3 group"
-            >
-              {/* Круглая иконка с hover-подсветкой */}
-              <span className="flex items-center justify-center w-12 h-12 rounded-full border border-white/10 bg-[#0d1117] text-white/40 group-hover:text-[#00d084] group-hover:border-[#00d084]/40 group-hover:bg-[#101e18] transition-all duration-200">
-                {link.icon}
-              </span>
-              {/* Подпись под иконкой */}
-              <span className="text-xs font-mono text-white/30 group-hover:text-white/60 transition-colors duration-200">
-                {link.label}
-              </span>
-            </motion.a>
-          ))}
+          {contactLinks.map((link, i) => {
+            const badge = (
+              <>
+                <span className="flex items-center justify-center w-12 h-12 rounded-full border border-white/10 bg-[#0d1117] text-white/40 group-hover:text-[#00d084] group-hover:border-[#00d084]/40 group-hover:bg-[#101e18] transition-all duration-200">
+                  {link.icon}
+                </span>
+                <span className="text-xs font-mono text-white/30 group-hover:text-white/60 transition-colors duration-200">
+                  {link.label}
+                </span>
+              </>
+            );
+            // Системный обработчик tg:// не требует загрузки страницы t.me.
+            const appHref = 'appHref' in link ? link.appHref : undefined;
+            return (
+              <motion.div
+                key={link.label}
+                initial={{ opacity: 0, y: contactMotion.initialY }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: contactMotion.duration, delay: i * contactMotion.stagger }}
+                whileHover={{ y: contactMotion.hoverY, transition: { duration: contactMotion.hoverDuration } }}
+                className="flex flex-col items-center"
+              >
+                <a
+                  href={link.href}
+                  target={link.target}
+                  rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className={`group flex flex-col items-center gap-3 ${appHref ? '[@media(pointer:coarse)]:hidden' : ''}`}
+                >
+                  {badge}
+                </a>
+                {appHref && (
+                  <a href={appHref} aria-label={t('contact_telegram_app')} className="group hidden flex-col items-center gap-3 [@media(pointer:coarse)]:flex">
+                    {badge}
+                  </a>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

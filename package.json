@@ -1,6 +1,6 @@
 {
   "name": "boris-portfolio",
-  "version": "1.5.3",
+  "version": "1.5.6",
   "private": true,
   "scripts": {
     "dev": "next dev",

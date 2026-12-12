@@ -158,6 +158,7 @@ export const translations = {
 
     // Contact
     contact_title: 'Contact',
+    contact_telegram_app: 'Open in Telegram',
     contact_location: 'Pyatigorsk, Russia',
     updated_at: 'Updated',
   },
@@ -309,6 +310,7 @@ export const translations = {
 
     // Contact
     contact_title: 'Контакты',
+    contact_telegram_app: 'Открыть в Telegram',
     contact_location: 'Пятигорск, Россия',
     updated_at: 'Обновлено',
   },
