@@ -18,10 +18,11 @@ describe('Contact', () => {
     expect(emailLink).toHaveAttribute('href', 'mailto:bargystvelp@gmail.com')
   })
 
-  it('Telegram ведёт на t.me', () => {
+  it('Telegram ведёт на t.me без открытия новой вкладки', () => {
     renderWithProviders(<Contact />)
-    const tgLink = screen.getByText('Telegram').closest('a')
+    const tgLink = screen.getByRole('link', { name: 'Telegram' })
     expect(tgLink).toHaveAttribute('href', 'https://t.me/bargystvelp')
+    expect(tgLink).not.toHaveAttribute('target', '_blank')
   })
 
   it('GitHub ведёт на github.com', () => {
@@ -30,11 +31,11 @@ describe('Contact', () => {
     expect(ghLink).toHaveAttribute('href', 'https://github.com/BargystV')
   })
 
-  it('внешние ссылки открываются в новой вкладке', () => {
+  it.each(['GitHub', 'Instagram', 'LinkedIn'])('%s открывается в новой вкладке', (name) => {
     renderWithProviders(<Contact />)
-    const tgLink = screen.getByText('Telegram').closest('a')
-    expect(tgLink).toHaveAttribute('target', '_blank')
-    expect(tgLink).toHaveAttribute('rel', 'noopener noreferrer')
+    const link = screen.getByRole('link', { name })
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
   it('mailto не открывается в новой вкладке', () => {
