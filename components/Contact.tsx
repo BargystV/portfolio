@@ -24,27 +24,28 @@ const contactLinks = [
     label: 'Instagram',
     value: '@bargystvelp',
     href: 'https://www.instagram.com/bargystvelp/',
+    target: '_blank',
     icon: <InstagramIcon />,
   },
   {
     label: 'GitHub',
     value: 'BargystV',
     href: 'https://github.com/BargystV',
+    target: '_blank',
     icon: <GitHubIcon />,
   },
   {
     label: 'LinkedIn',
     value: 'bargystvelp',
     href: 'https://www.linkedin.com/in/bargystvelp/',
+    target: '_blank',
     icon: <LinkedInIcon />,
   },
 ];
 
 /**
- * Компонент секции "Контакты".
- * Отображает заголовок, подзаголовок, сетку ссылок-карточек
- * и местоположение. Каждая карточка является интерактивной ссылкой.
- * Внешние ссылки (http/https) открываются в новой вкладке.
+ * Секция контактов. Ссылка Telegram не требует новой вкладки:
+ * встроенные мобильные браузеры могут блокировать такие переходы.
  */
 export default function Contact() {
   return (
@@ -57,7 +58,7 @@ export default function Contact() {
             <motion.a
               key={link.label}
               href={link.href}
-              target={link.href.startsWith('http') ? '_blank' : undefined}
+              target={link.target}
               rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
